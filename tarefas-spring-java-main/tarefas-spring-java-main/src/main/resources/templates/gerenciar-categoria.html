@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Categorias</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h1>Associar Categorias para a Tarefa</h1>
+                <h3 th:text="${tarefa.titulo}"></h3>
+            </div>
+            <div class="card-body">
+                <div th:if="${sucesso}" class="alert alert-success" th:text="${sucesso}"></div>
+                <div th:if="${erro}" class="alert alert-danger" th:text="${erro}"></div>
+                <div style="display: flex; justify-content: space-between;">
+                    <div style="width: 48%;">
+                        <h4>Associar Categoria Existente</h4>
+                        <form th:action="@{'/templates/' + ${tarefa.id} + '/associar-categoria'}" method="post">
+                            <select name="categoriaId" class="form-select">
+                                <option th:each="categoria : ${categorias}" th:value="${categoria.id}" th:text="${categoria.nome}"></option>
+                            </select>
+                            <button type="submit" class="btn btn-primary mt-2">Associar</button>
+                        </form>
+                    </div>
+                    <div style="width: 48%;">
+                        <h4>Criar Nova Categoria</h4>
+                        <form th:action="@{/categorias}" method="post">
+                            <input type="hidden" name="tarefaId" th:value="${tarefa.id}">
+                            <input type="text" name="nome" class="form-control" placeholder="Nome da nova categoria" required>
+                            <button type="submit" class="btn btn-success mt-2">Criar e Associar</button>
+                        </form>
+                    </div>
+                </div>
+                <hr>
+                <h5>Categorias Associadas</h5>
+                <ul>
+                    <li th:each="cat : ${tarefa.categorias}" th:text="${cat.nome}"></li>
+                </ul>
+            </div>
+            <div class="card-footer">
+                <a th:href="@{/templates/listar}" class="btn btn-secondary">Voltar para a Lista</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

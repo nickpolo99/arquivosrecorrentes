@@ -1,0 +1,154 @@
+/* Gremio Theme CSS - No Red */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #000000;
+    color: #FFFFFF;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.container, .tarefas-card, .card {
+    background-color: #0d1117;
+    border: 2px solid #007bff;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px;
+    width: 90%;
+    max-width: 950px;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+    box-sizing: border-box;
+}
+
+.tarefas-card-header, .card-header {
+    background-color: #007bff;
+    color: #FFFFFF;
+    text-align: center;
+    font-weight: bold;
+    padding: 15px;
+    border-bottom: 2px solid #FFFFFF;
+    margin: -20px -20px 20px -20px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+}
+
+h1, h3, h4, h5, h6 {
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.tarefa-item {
+    background-color: #161b22;
+    border: 1px solid #007bff;
+    color: #FFFFFF;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    list-style: none;
+}
+
+.form-label, label {
+    color: #FFFFFF;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.form-control, .form-select, input[type="text"], input[type="password"], input[type="date"], select, textarea {
+    background-color: #333333;
+    color: #FFFFFF;
+    border: 1px solid #007bff;
+    border-radius: 4px;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+.form-control::placeholder {
+    color: #AAAAAA;
+}
+
+.form-control:focus, .form-select:focus, input:focus, select:focus, textarea:focus {
+    background-color: #444444;
+    border-color: #FFFFFF;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.5);
+    outline: none;
+}
+
+a {
+    color: #00A9E0;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+button, .btn {
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 5px;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border: 1px solid #007bff;
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+.btn-danger {
+    background-color: #6c757d; /* No more red */
+    border: 1px solid #6c757d; /* No more red */
+    color: #FFFFFF;
+}
+
+.alert-danger {
+    color: #ffffff;
+    background-color: #525252; /* No more red */
+    border-color: #6c757d; /* No more red */
+}
+
+.btn-info {
+    background-color: #17a2b8;
+    border: 1px solid #17a2b8;
+    color: #FFFFFF;
+}
+
+.btn-link {
+    color: #00A9E0;
+    text-decoration: none;
+    background: none;
+    border: none;
+    text-transform: none;
+}
+
+.btn-link:hover {
+    color: #FFFFFF;
+}
+
+.card-footer {
+    background-color: transparent;
+    border-top: 1px solid #007bff;
+    padding-top: 15px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+ul.tarefas {
+    list-style: none;
+    padding: 0;
+}

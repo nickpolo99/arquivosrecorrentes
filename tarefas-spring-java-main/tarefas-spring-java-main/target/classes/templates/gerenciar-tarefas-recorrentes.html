@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Tarefas Recorrentes</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h1>Gerenciar Tarefas Recorrentes</h1>
+        </div>
+        <div class="card-body">
+            <div style="display: flex; justify-content: space-between;">
+                <div style="width: 48%;">
+                    <h4>Criar Nova Tarefa Recorrente</h4>
+                    <form th:action="@{/templates/tarefas-recorrentes/salvar}" method="post">
+                        <input type="text" name="titulo" class="form-control" placeholder="Título da tarefa recorrente" required>
+                        <button type="submit" class="btn btn-success mt-2">Salvar</button>
+                    </form>
+                </div>
+                <div style="width: 48%;">
+                    <h4>Tarefas Recorrentes Salvas</h4>
+                    <div>
+                        <a th:each="tr : ${tarefasRecorrentes}"
+                           th:href="@{/templates/nova-tarefa(tituloRecorrente=${tr.titulo})}"
+                           style="display: block; padding: 8px; border: 1px solid #007bff; margin-bottom: 5px; border-radius: 4px;"
+                           th:text="${tr.titulo}">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a th:href="@{/templates/listar}" class="btn btn-secondary">Voltar para a Lista de Tarefas</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
